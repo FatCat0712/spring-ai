@@ -23,13 +23,13 @@ public class RAGPdfDataLoader {
         this.vectorStore = vectorStore;
     }
 
-    @PostConstruct
+//    @PostConstruct
     public void loadPdfDataToVectorStore() {
         TikaDocumentReader documentReader = new TikaDocumentReader(pdfResource);
         List<Document> documents = documentReader.get();
         TextSplitter textSplitter = TokenTextSplitter.builder()
-                .withChunkSize(20)
-                .withMaxNumChunks(200)
+                .withChunkSize(200)
+                .withMaxNumChunks(400)
                 .build();
         List<Document> splitDocuments = textSplitter.split(documents);
         vectorStore.add(splitDocuments);
