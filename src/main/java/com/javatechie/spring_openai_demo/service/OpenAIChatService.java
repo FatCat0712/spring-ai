@@ -10,17 +10,21 @@ import java.util.List;
 
 @Service
 public class OpenAIChatService {
-    private static final String TEST_CONVERSATION_ID = "test-chat";
-
     private final ChatClient chatClient;
 
-    public OpenAIChatService(ChatClient chatClient) {
+    private final RealTimeDataTool realTimeDataTool;
+
+    public OpenAIChatService(
+            ChatClient chatClient,
+            RealTimeDataTool realTimeDataTool) {
         this.chatClient = chatClient;
+        this.realTimeDataTool = realTimeDataTool;
     }
 
     public String askToAI(String message, String username) {
         return chatClient
                 .prompt(message)
+                .tools(realTimeDataTool)
                 .advisors(advisorSpec ->
                         advisorSpec.param(ChatMemory.CONVERSATION_ID, username))
                 .call()
