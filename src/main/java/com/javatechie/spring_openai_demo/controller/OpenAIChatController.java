@@ -16,8 +16,8 @@ public class OpenAIChatController {
     }
 
     @GetMapping("/chat")
-    public String chat(@RequestParam String message, @RequestHeader("username") String username) {
-        return openAIChatService.askToAI(message, username);
+    public String chat(@RequestParam String message) {
+        return openAIChatService.askToAI(message);
     }
 
 }

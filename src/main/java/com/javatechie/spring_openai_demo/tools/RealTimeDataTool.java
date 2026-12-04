@@ -1,4 +1,4 @@
-package com.javatechie.spring_openai_demo.service;
+package com.javatechie.spring_openai_demo.tools;
 
 import org.springframework.ai.tool.annotation.Tool;
 import org.springframework.ai.tool.annotation.ToolParam;

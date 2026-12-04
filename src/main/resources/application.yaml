@@ -38,6 +38,12 @@ spring:
     username: admin
     password: Fatcat@712
     driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+      naming:
+        physical-strategy: org.hibernate.boot.model.naming.PhysicalNamingStrategyStandardImpl
+    show-sql: true
 logging:
   level:
     org:
