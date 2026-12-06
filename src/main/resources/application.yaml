@@ -1,23 +1,32 @@
 spring:
   application:
     name: spring-openai-demo
+  main:
+    web-application-type: none
+    banner-mode: "off"
 
   ai:
     openai:
       api-key: ${OPENAI_API_KEY}
-    chat:
-      memory:
-        repository:
-          jdbc:
-            initialize-schema: ALWAYS
-    embedding:
-      options:
-        model: text-embedding-3-small
-    vectorstore:
-      pgvector:
-        initialize-schema: true
-        index-type: HNSW
-        distance-type: COSINE_DISTANCE
+    mcp:
+      server:
+        enabled: true
+        name: ai-support-mcp
+        type: SYNC
+        stdio: true
+#    chat:
+#      memory:
+#        repository:
+#          jdbc:
+#            initialize-schema: ALWAYS
+#    embedding:
+#      options:
+#        model: text-embedding-3-small
+#    vectorstore:
+#      pgvector:
+#        initialize-schema: true
+#        index-type: HNSW
+#        distance-type: COSINE_DISTANCE
 #      chat:
 #        options:
 #            model: gpt-4o-mini
@@ -43,14 +52,17 @@ spring:
       ddl-auto: update
       naming:
         physical-strategy: org.hibernate.boot.model.naming.PhysicalNamingStrategyStandardImpl
-    show-sql: true
+#    show-sql: true
 logging:
   level:
-    org:
-        springframework:
-            ai:
-              chat:
-                client:
-                  advisor: DEBUG
+    root: error
+#logging:
+#  level:
+#    org:
+#        springframework:
+#            ai:
+#              chat:
+#                client:
+#                  advisor: DEBUG
 server:
   port: 9292

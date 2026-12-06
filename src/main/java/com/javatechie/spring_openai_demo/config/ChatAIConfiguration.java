@@ -1,38 +1,24 @@
 package com.javatechie.spring_openai_demo.config;
 
-import org.springframework.ai.chat.client.ChatClient;
-import org.springframework.ai.chat.client.DefaultChatClientBuilder;
-//import org.springframework.ai.ollama.OllamaChatModel;
-import org.springframework.ai.chat.client.advisor.MessageChatMemoryAdvisor;
-import org.springframework.ai.chat.client.advisor.SimpleLoggerAdvisor;
-import org.springframework.ai.chat.client.advisor.api.Advisor;
-import org.springframework.ai.chat.memory.ChatMemory;
-import org.springframework.ai.chat.memory.MessageWindowChatMemory;
-import org.springframework.ai.chat.memory.repository.jdbc.JdbcChatMemoryRepository;
-import org.springframework.ai.openai.OpenAiChatModel;
-import org.springframework.ai.rag.advisor.RetrievalAugmentationAdvisor;
-import org.springframework.ai.rag.preretrieval.query.transformation.TranslationQueryTransformer;
-import org.springframework.ai.rag.retrieval.search.VectorStoreDocumentRetriever;
-import org.springframework.ai.vectorstore.VectorStore;
+import com.javatechie.spring_openai_demo.tools.ITSupportTicketTool;
+import com.javatechie.spring_openai_demo.tools.RealTimeDataTool;
+import org.springframework.ai.support.ToolCallbacks;
+import org.springframework.ai.tool.ToolCallback;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.web.client.RestTemplate;
 
 import java.util.List;
 
+//import org.springframework.ai.ollama.OllamaChatModel;
+
 @Configuration
 public class ChatAIConfiguration {
 
-      @Bean
-      public ChatClient chatClient(
-              ChatClient.Builder chatClientBuilder
-      ) {
-          Advisor loggerAdvisor = new SimpleLoggerAdvisor();
-
-          return chatClientBuilder
-                  .defaultAdvisors(List.of(loggerAdvisor))
-                  .build();
-      }
+     @Bean
+     public List<ToolCallback> toolCallback(ITSupportTicketTool itSupportTicketTool, RealTimeDataTool realtimeDataTool) {
+         return List.of(ToolCallbacks.from(itSupportTicketTool, realtimeDataTool));
+     }
 
       @Bean
       public RestTemplate restTemplate() {

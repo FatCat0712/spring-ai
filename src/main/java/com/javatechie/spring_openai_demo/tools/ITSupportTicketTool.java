@@ -11,7 +11,7 @@ import java.util.List;
 
 @Component
 @RequiredArgsConstructor
-public class ITSupportTicket {
+public class ITSupportTicketTool {
     private final SupportTicketService supportTicketService;
 
     @Tool(description = "Create a support ticket with issue description and email")
