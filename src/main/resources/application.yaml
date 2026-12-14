@@ -4,19 +4,5 @@ spring:
   ai:
     openai:
       api-key: ${OPENAI_API_KEY}
-    mcp:
-      server:
-        enabled: true
-        name: ai-support-mcp
-        type: SYNC
-        stdio: true
-#logging:
-#  level:
-#    org:
-#      springframework:
-#        ai:
-#          chat:
-#            client:
-#              advisor: DEBUG
 server:
   port: 9292
